@@ -24,6 +24,12 @@
   reply, so I can answer by label. Keep counting across the session; never reuse
   a label. Nothing else is called "Question N": findings and your own decisions
   stay unlabeled or use plain lists.
+- When an answer reopens or replaces a question, close the old one in plain
+  words ("Question 9 is withdrawn: muting tool_failed also muted failed
+  refunds, so I reverted it"), then ask the new one in full. Never point to
+  other question numbers or to option letters from earlier messages; describe
+  the choice itself.
+- The closing block lists only open questions, each understandable on its own.
 - I often reply by dictation, so match labels loosely: "question three",
   "question 3", "Q3", "queue three" and "number three" all mean Question 3.
 
