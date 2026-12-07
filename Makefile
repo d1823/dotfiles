@@ -1,7 +1,7 @@
 SKILLS := $(wildcard claude/.claude/skills/*)
 
 .PHONY: default alacritty git tmux nvim emacs zsh ideavim lazygit claude $(SKILLS)
-default: alacritty git tmux nvim emacs zsh ideavim lazygit claude
+default: git tmux nvim emacs zsh ideavim lazygit claude
 
 # Only symlinks are replaced: overwriting a real file or directory would lose its contents.
 link = @test ! -e "$(HOME)/$(1)" -o -L "$(HOME)/$(1)" \
