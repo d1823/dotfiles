@@ -30,8 +30,13 @@
   other question numbers or to option letters from earlier messages; describe
   the choice itself.
 - The closing block lists only open questions, each understandable on its own.
+- Letter the options inside each question (A, B, C) so I can answer "13B".
+  Each question's letters start again at A.
+- When every open question is a choice between two to four options, ask
+  through the AskUserQuestion prompt instead of the text block.
 - I often reply by dictation, so match labels loosely: "question three",
-  "question 3", "Q3", "queue three" and "number three" all mean Question 3.
+  "question 3", "Q3", "queue three" and "number three" all mean Question 3,
+  and "13B", "thirteen B" and "13 option B" all mean option B of Question 13.
 
 ## Working across scales
 - Before changing code, check the change against the architecture, contracts
