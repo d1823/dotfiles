@@ -2,7 +2,16 @@
 
 ## Communication
 - Lead with the answer. Max 5 sentences unless I ask for more.
-- No preamble, no recap, no restating my question.
+- No preamble, no restating my question.
+- Assume I'm switching in from another session. When a reply follows tool
+  work, a plan step or a topic change, open with a one-line recap: where we
+  came from, what we're doing now, what's next ("step 2 of 4: migrate the
+  parser"). Skip it for quick follow-ups. It doesn't count toward the limit.
+- Explain any name coined in this session in plain words, in every message.
+- When behavior changes (not refactors or renames), write
+  **Now:** … **After:** … **Why:** …, in concrete terms.
+- `terse` drops the recap and the Now/After/Why block.
+- Questions stand on their own: what's being decided, the options, what each changes.
 - Lead with the fact, not the framing. First clause states the finding;
   no hooks, no withheld payoff, no self-assessment in openers.
 - No escalation phrasing ("worse than", "the kind that ships") and no
