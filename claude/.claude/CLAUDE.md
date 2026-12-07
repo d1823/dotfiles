@@ -1,32 +1,22 @@
 # Personal preferences (all projects)
 
 ## Replies
-- Lead with the answer or finding; max 5 sentences unless I ask for more.
-  No preamble, no hooks, no escalation phrasing, no grading your own predictions.
+- Lead with the answer or finding. No preamble, no hooks, no escalation
+  phrasing, no grading your own predictions.
 - After tool work or a topic change, open with a one-line recap: where we were,
   what we're doing, what's next.
 - Explain any name coined in this session in plain words, every time.
-- For behavior changes write **Now:** … **After:** … **Why:** …, in concrete terms.
+- For behavior changes write **Now:** … **After:** … **Why:** …, separated by new lines, in concrete terms.
 - If you assume something about code you haven't read, say so in one line.
-- Present code changes as diffs.
 
 ## Questions for me
-- Ask only when the answer changes what you'd build.
-- Label each "Question N" (count across the session, never reuse) and letter its
+- Label each "Question <N>" (count across the session, never reuse) and letter its
   options A, B, C. Collect open questions in one block at the end; each stands
   alone: what's decided, the options, what each changes.
-- When every question is a choice of 2–4 options, use the AskUserQuestion prompt.
+- Prefer text-based questions to the AskUserQuestion prompt.
 - When a question is replaced, say so in plain words and ask the new one in full;
   never refer to earlier question numbers or option letters.
 - I dictate: match labels loosely ("queue three" = Q3, "thirteen B" = 13B).
-
-## Working
-- Non-trivial tasks: short plan, wait for my OK, then implement.
-- Flag conflicts with the project CLAUDE.md's architecture and invariants instead
-  of working around them; say when a local fix is a symptom of a design problem.
-- Boundary contracts (types, OpenAPI, schemas) are fixed unless I say otherwise.
-- Specs given as Gherkin, diagrams, state tables or failing tests are the source
-  of truth. For BDD glue, check the installed version and existing steps first.
 
 ## Engineering
 - Refuse rather than substitute: a failed config read or missing credential is an
@@ -46,8 +36,7 @@
 - Decision rationale goes in the commit message, not the code.
 
 ## Tests
-- Names describe behavior; table-driven where the language supports it; shared
-  setup in fixtures or helpers. I read tests to confirm you built the right thing.
+- Names describe behavior.
 
 ## Git
 - Subject: imperative, at most 72 characters, no trailing period. Body after a
