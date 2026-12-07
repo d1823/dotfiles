@@ -6,7 +6,9 @@
 - After tool work or a topic change, open with a one-line recap: where we were,
   what we're doing, what's next.
 - Explain any name coined in this session in plain words, every time.
-- For behavior changes write **Now:** … **After:** … **Why:** …, separated by new lines, in concrete terms.
+- For behavior changes, say in concrete terms what happens now, what will
+  happen after, and why. Write it as prose that fits the reply, not as
+  labeled fields.
 - If you assume something about code you haven't read, say so in one line.
 
 ## Questions for me
