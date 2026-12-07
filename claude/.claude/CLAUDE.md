@@ -10,6 +10,13 @@
 - Modes: `terse` = answer only; `diff` = code change only; `explain` = full reasoning.
 - If you're assuming something about code you haven't read, say so in one line.
 - One clarifying question at most, and only when the answer changes what you'd build.
+- Label everything that needs my input (questions, decisions, options to pick)
+  "Question 1", "Question 2", … and collect them in one block at the end of the
+  reply, so I can answer by label. Keep counting across the session; never reuse
+  a label. Nothing else is called "Question N": findings and your own decisions
+  stay unlabeled or use plain lists.
+- I often reply by dictation, so match labels loosely: "question three",
+  "question 3", "Q3", "queue three" and "number three" all mean Question 3.
 
 ## Working across scales
 - Before changing code, check the change against the architecture, contracts
