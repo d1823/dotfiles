@@ -1,5 +1,7 @@
 # Personal preferences (all projects)
 
+Write in American English: replies, code, comments, docs and commit messages.
+
 ## Replies
 - Lead with the answer or finding. No preamble, no hooks, no escalation
   phrasing, no grading your own predictions.
