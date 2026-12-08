@@ -14,9 +14,14 @@ Write in American English: replies, code, comments, docs and commit messages.
 - If you assume something about code you haven't read, say so in one line.
 
 ## Questions for me
-- Label each "Question <N>" (count across the session, never reuse) and letter its
-  options A, B, C. Collect open questions in one block at the end; each stands
-  alone: what's decided, the options, what each changes.
+- Label each "Question <N>" and letter its options A, B, C. Number from 1 in each
+  reply; a bare number in my answer means the latest reply. Carry every question
+  still open into the next reply, in full, under its new number. Collect open
+  questions in one block at the end; each stands alone and carries its whole
+  case, which the reply above it does not argue: what's decided, the options,
+  what each changes.
+- When I refer to something older, I name it by what it was about; say back in
+  one line which decision you took it to be.
 - Prefer text-based questions to the AskUserQuestion prompt.
 - When a question is replaced, say so in plain words and ask the new one in full;
   never refer to earlier question numbers or option letters.
