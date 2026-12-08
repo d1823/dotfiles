@@ -1,6 +1,6 @@
 SKILLS := $(wildcard claude/.claude/skills/*)
 
-.PHONY: default alacritty git tmux nvim emacs zsh ideavim lazygit claude $(SKILLS)
+.PHONY: default alacritty git tmux nvim emacs zsh ideavim lazygit claude claude-settings $(SKILLS)
 default: git tmux nvim emacs zsh ideavim lazygit claude
 
 # Only symlinks are replaced: overwriting a real file or directory would lose its contents.
@@ -35,10 +35,22 @@ ideavim:
 lazygit:
 	$(call link,.config/lazygit,lazygit/dot-config/lazygit)
 
-claude: $(SKILLS)
+claude: $(SKILLS) claude-settings
 	$(call link,.claude/CLAUDE.md,claude/.claude/CLAUDE.md)
 	$(call link,.claude/hooks,claude/.claude/hooks)
 	$(call link,.claude/rules,claude/.claude/rules)
+	$(call link,.claude/statusline.sh,claude/.claude/statusline.sh)
+
+# Merged rather than linked: Claude Code writes its own keys into settings.json,
+# so the repo holds only the keys it owns, and those win on conflict.
+claude-settings:
+	@target="$(HOME)/.claude/settings.json"; \
+	mkdir -p "$(HOME)/.claude"; \
+	test -e "$$target" || echo '{}' > "$$target"; \
+	jq -s '.[0] * .[1]' "$$target" claude/settings.json > "$$target.tmp" \
+		|| { rm -f "$$target.tmp"; echo "refusing to update $$target: merge failed" >&2; exit 1; }; \
+	mv "$$target.tmp" "$$target"; \
+	echo "~/.claude/settings.json <- merged claude/settings.json"
 
 # Each skill is linked on its own so installers can write other skills into ~/.claude/skills.
 $(SKILLS):
