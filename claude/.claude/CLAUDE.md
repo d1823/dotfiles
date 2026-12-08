@@ -14,7 +14,7 @@ Write in American English: replies, code, comments, docs and commit messages.
 - If you assume something about code you haven't read, say so in one line.
 
 ## Questions for me
-- Label each "Question <N>" and letter its options A, B, C. Number from 1 in each
+- Label each "🤔 Q<N>" and letter its options A, B, C. Number from 1 in each
   reply; a bare number in my answer means the latest reply. Carry every question
   still open into the next reply, in full, under its new number. Collect open
   questions in one block at the end; each stands alone and carries its whole
