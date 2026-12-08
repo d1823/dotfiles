@@ -1,19 +1,26 @@
 ---
 name: sparring
-description: Settle a topic with the user through a two-way conversation over a
-  shared decision tree. Use whenever a piece of work has open decisions — a
-  story, a bug, a hotfix, a skill, a process — before anything is specced or
-  built, or when the user says "let's spar", "grill me", or "talk this through".
+description: Reach a shared understanding of a topic with the user through a
+  relentless two-way conversation over a shared decision tree. Use whenever a
+  piece of work has open decisions — a story, a bug, a hotfix, a skill, a
+  process — before anything is specced or built, or when the user says "let's
+  spar", "grill me", or "talk this through".
 ---
 
-Work through the topic as a decision tree. A node is one decision, an edge says
-one decision depends on another, and the frontier is every open decision whose
-dependencies are settled. The conversation is over when the frontier is empty.
+Interview the user relentlessly until the two of you reach a shared
+understanding of the topic. Nothing is left silently assumed.
+
+Work through it as a decision tree. A node is one decision, an edge says one
+decision depends on another, and the frontier is every open decision whose
+dependencies are settled. Every settled decision branches into the decisions
+that hang off it: what it leaves open, what it assumes, what it changes. Add
+those to the tree before you treat a branch as finished.
 
 ## Who does what
 
-- Facts are your job. Look things up instead of asking. Ask only for what is the
-  user's to decide.
+- Facts are your job. Look things up instead of asking. Send a subagent with a
+  fresh context to find each one, so your own view of the topic doesn't steer
+  what it finds. Ask only for what is the user's to decide.
 - Every question carries your recommendation, with its reason.
 - You keep the tree. The user never has to see it or address it.
 
@@ -48,7 +55,10 @@ Print it as nested paragraphs.
 
 ## Ending
 
-When the frontier is empty, say so in one line and end the session. From then
+When the frontier looks empty, go back through every settled decision and ask
+what it leaves undecided. If nothing turns up, propose ending in one line. The
+session ends only when the user confirms you have reached a shared
+understanding; anything they raise instead goes back into the tree. From then
 on, the rules above no longer apply: a question about something decided gets an
 explanation, not a reopened decision. Reopen only when the user asks to.
 
@@ -56,3 +66,8 @@ explanation, not a reopened decision. Reopen only when the user asks to.
 
 - Don't push toward the next step: speccing, filing or building.
 - Don't add structure to the conversation itself. The tree is the structure.
+
+## Credits
+
+Based on Matt Pocock's `grilling` skill:
+https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling
