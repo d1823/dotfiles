@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Claude Code status line, right-aligned on its own row:
-# "Opus 5.5 · 84k / 200k · 42% · auto-compact 52% · 5h 77% (14:30) · 7d 59% (Thu 09:00)"
+# "Opus 5.5 · 84k / 200k · 42% · auto-compact at 52% · 5h 23% (14:30) · 7d 41% (Thu 09:00)"
 #
 # Context and quota numbers arrive only with an API response, so until one
 # exists (and right after /compact) they show as "–" rather than as zero.
@@ -17,7 +17,7 @@ def percent: if . == null then "–" else "\(round)%" end;
 
 def quota($name; $reset_format):
   if . == null then "\($name) –"
-  else "\($name) \(100 - .used_percentage | percent) (\(.resets_at | strflocaltime($reset_format)))"
+  else "\($name) \(.used_percentage | percent) (\(.resets_at | strflocaltime($reset_format)))"
   end;
 
 (.model.display_name // error("status line input has no model.display_name")) as $model
@@ -29,7 +29,7 @@ def quota($name; $reset_format):
   else
     "\($ctx.total_input_tokens | tokens) / \($ctx.context_window_size | tokens)"
     + " · \($ctx.total_input_tokens * 100 / $ctx.context_window_size | percent)"
-    + " · auto-compact \($ctx.used_percentage | percent)"
+    + " · auto-compact at \($ctx.used_percentage | percent)"
   end) as $context
 | "\(.rate_limits.five_hour | quota("5h"; "%H:%M")) · \(.rate_limits.seven_day | quota("7d"; "%a %H:%M"))" as $quota
 
