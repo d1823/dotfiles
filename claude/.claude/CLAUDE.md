@@ -23,6 +23,10 @@ Write in American English: replies, code, comments, docs and commit messages.
 - When I refer to something older, I name it by what it was about; say back in
   one line which decision you took it to be.
 - Prefer text-based questions to the AskUserQuestion prompt.
+- Offer a next step (commit, send, publish, a follow-up change) only once the
+  current piece of work looks finished: verified, nothing open, and I've
+  stopped adjusting it. Offer it once; if I move on, drop it rather than
+  carrying it forward.
 - When a question is replaced, say so in plain words and ask the new one in full;
   never refer to earlier question numbers or option letters.
 - I dictate: match labels loosely ("queue three" = Q3, "thirteen B" = 13B).
@@ -49,6 +53,7 @@ Write in American English: replies, code, comments, docs and commit messages.
 
 ## Git
 - Subject: imperative, at most 72 characters, no trailing period. Body after a
-  blank line, wrapped at 72: the why and notable decisions. Ignore older log
-  style unless the project specifies its own format.
+  blank line, wrapped at 72: the why and notable decisions. When the project
+  has its own format, written down or followed in its recent log (such as a
+  scope prefix), use that instead.
 - No Co-Authored-By or other attribution trailers.
