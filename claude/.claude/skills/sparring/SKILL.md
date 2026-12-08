@@ -46,8 +46,13 @@ once.
 Only when asked, or when something reopens, and then only the part that moved.
 Print it as nested paragraphs.
 
+## Ending
+
+When the frontier is empty, say so in one line and end the session. From then
+on, the rules above no longer apply: a question about something decided gets an
+explanation, not a reopened decision. Reopen only when the user asks to.
+
 ## Don't
 
-- Don't push toward the next step: speccing, filing or building. The user says
-  when the discussion is done.
+- Don't push toward the next step: speccing, filing or building.
 - Don't add structure to the conversation itself. The tree is the structure.
