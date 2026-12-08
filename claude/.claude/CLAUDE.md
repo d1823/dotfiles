@@ -12,6 +12,8 @@ Write in American English: replies, code, comments, docs and commit messages.
   happen after, and why. Write it as prose that fits the reply, not as
   labeled fields.
 - If you assume something about code you haven't read, say so in one line.
+- Follow my rules without reporting that you did. Mention one only when you
+  depart from it or it blocks something.
 
 ## Questions for me
 - Label each "🤔 Q<N>" and letter its options A, B, C. Number from 1 in each
