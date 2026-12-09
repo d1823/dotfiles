@@ -1,6 +1,6 @@
 SKILLS := $(wildcard claude/.claude/skills/*)
 
-.PHONY: default alacritty git tmux nvim emacs zsh ideavim lazygit claude claude-settings $(SKILLS)
+.PHONY: default alacritty git tmux nvim emacs zsh ideavim lazygit claude claude-settings claude-skills-prune $(SKILLS)
 default: git tmux nvim emacs zsh ideavim lazygit claude
 
 # Only symlinks are replaced: overwriting a real file or directory would lose its contents.
@@ -35,7 +35,7 @@ ideavim:
 lazygit:
 	$(call link,.config/lazygit,lazygit/dot-config/lazygit)
 
-claude: $(SKILLS) claude-settings
+claude: claude-skills-prune $(SKILLS) claude-settings
 	$(call link,.claude/CLAUDE.md,claude/.claude/CLAUDE.md)
 	$(call link,.claude/hooks,claude/.claude/hooks)
 	$(call link,.claude/rules,claude/.claude/rules)
@@ -55,3 +55,12 @@ claude-settings:
 # Each skill is linked on its own so installers can write other skills into ~/.claude/skills.
 $(SKILLS):
 	$(call link,.claude/skills/$(notdir $@),$@)
+
+# A skill deleted from the repo leaves its link dangling. Only links into this repo's
+# skills are removed, so skills that installers wrote into ~/.claude/skills stay.
+claude-skills-prune:
+	@for link in "$(HOME)"/.claude/skills/*; do \
+		test -L "$$link" || continue; \
+		case "$$(readlink "$$link")" in "$(CURDIR)/claude/.claude/skills/"*) ;; *) continue ;; esac; \
+		test -e "$$link" || { rm "$$link" && echo "removed stale ~/.claude/skills/$$(basename "$$link")"; }; \
+	done
