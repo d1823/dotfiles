@@ -40,7 +40,7 @@ those to the tree before you treat a branch as finished.
 ## Questions
 
 Follow the question format from CLAUDE.md, but mark each question with 🥊
-instead of 🤔, so a question asked while sparring reads differently from an
+instead of ❓, so a question asked while sparring reads differently from an
 ordinary one.
 
 ## Referring back

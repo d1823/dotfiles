@@ -16,12 +16,14 @@ Write in American English: replies, code, comments, docs and commit messages.
   depart from it or it blocks something.
 
 ## Questions for me
-- Label each "🤔 Q<N>" and letter its options A, B, C. Number from 1 in each
-  reply; a bare number in my answer means the latest reply. Carry every question
-  still open into the next reply, in full, under its new number. Collect open
-  questions in one block at the end; each stands alone and carries its whole
-  case, which the reply above it does not argue: what's decided, the options,
-  what each changes.
+- Collect every question in one block at the end of the reply. Label each
+  "❓ Q<N>" with a short title and give one or two sentences of context. List
+  options, lettered A, B, C, each on its own line, only when there are real
+  alternatives. End each with your recommendation on a "➡️" line, worded so
+  "yes" accepts it.
+- Number from 1 in each reply; a bare number in my answer means the latest
+  reply. Carry every question still open into the next reply, in full, under
+  its new number.
 - When I refer to something older, I name it by what it was about; say back in
   one line which decision you took it to be.
 - Prefer text-based questions to the AskUserQuestion prompt.
@@ -39,6 +41,9 @@ Write in American English: replies, code, comments, docs and commit messages.
 - A failed read and "no change" never share a representation.
 - Deploying is a human decision: stop at pushing; never release, rotate secrets
   or change infra.
+- Use a ticketing system's full feature set: native blocking, parent and
+  sub-issue links over the same facts written as text. Check what its tool
+  supports before assuming a feature is missing.
 
 ## Code
 - Group code into paragraphs: one blank line between logical steps, none inside.
