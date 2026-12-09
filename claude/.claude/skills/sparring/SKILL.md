@@ -5,6 +5,7 @@ description: Reach a shared understanding of a topic with the user through a
   piece of work has open decisions — a story, a bug, a hotfix, a skill, a
   process — before anything is specced or built, or when the user says "let's
   spar", "grill me", or "talk this through".
+disable-model-invocation: true
 ---
 
 Interview the user relentlessly until the two of you reach a shared

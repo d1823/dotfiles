@@ -4,6 +4,7 @@ description: Draft a Jira issue from the conversation and create it only after t
   user approves the draft. Use only when the user explicitly asks for a Jira
   issue, ticket or task to be created; never decide on your own that one is
   needed.
+disable-model-invocation: true
 ---
 
 Turn what the conversation established into a Jira issue. The user approves
