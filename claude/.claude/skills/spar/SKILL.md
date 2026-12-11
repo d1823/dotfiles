@@ -1,11 +1,8 @@
 ---
 name: spar
-description: Reach a shared understanding of a topic with the user through a
-  relentless two-way conversation over a shared decision tree. Use whenever a
-  piece of work has open decisions — a story, a bug, a hotfix, a skill, a
-  process — before anything is specced or built, or when the user says "let's
-  spar", "grill me", or "talk this through".
-disable-model-invocation: true
+description: Reach a shared understanding with the user through a relentless
+  two-way conversation over a decision tree. Use only when the user says
+  "spar", "grill me" or "talk this through", or when another skill loads it.
 ---
 
 Interview the user relentlessly until the two of you reach a shared
