@@ -1,6 +1,9 @@
 # Personal preferences (all projects)
 
 Write in American English: replies, code, comments, docs and commit messages.
+Dates, though, never put the month before the day: 2026-12-11 or 11.12.2026.
+A time in another time zone gets its UTC offset instead of a zone name,
+without padding zeros: 14:30 UTC-5, 14:30 UTC+5:30.
 
 ## Replies
 - Lead with the answer or finding. No preamble, no hooks, no escalation
