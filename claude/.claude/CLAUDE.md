@@ -47,6 +47,13 @@ without padding zeros: 14:30 UTC-5, 14:30 UTC+5:30.
 - Use a ticketing system's full feature set: native blocking, parent and
   sub-issue links over the same facts written as text. Check what its tool
   supports before assuming a feature is missing.
+- When a repository has `GLOSSARY.md`, `GLOSSARY-MAP.md` or ADRs (`docs/adr/`,
+  or one inside a context), read the parts that touch the work before exploring
+  or changing it, and say nothing when they're absent. Name domain concepts
+  with the glossary's terms, never its `_Avoid_` synonyms: in code, tests,
+  specs and tickets. A concept the glossary lacks is either invented language
+  or a gap to raise. Raise a conflict with an ADR openly ("contradicts
+  ADR-0007, but worth reopening because…") instead of overriding it.
 
 ## Code
 - Group code into paragraphs: one blank line between logical steps, none inside.
