@@ -6,5 +6,8 @@
   "autoMemoryEnabled": false,
   "editorMode": "vim",
   "effortLevel": "medium",
-  "disableBundledSkills": true
+  "disableBundledSkills": true,
+  "env": {
+    "DISABLE_AUTO_COMPACT": "1"
+  }
 }
