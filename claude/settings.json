@@ -5,5 +5,6 @@
   },
   "autoMemoryEnabled": false,
   "editorMode": "vim",
-  "effortLevel": "medium"
+  "effortLevel": "medium",
+  "disableBundledSkills": true
 }
