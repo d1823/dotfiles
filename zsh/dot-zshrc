@@ -168,13 +168,13 @@ bindkey '^u' open-container
 alias lg="lazygit"
 alias e="nvim"
 alias se="sudo nvim"
+alias log="nvim ~/Desktop/Worklog/$(date +%G-W%V).md"
 
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/Users/dawid/.lmstudio/bin"
 # End of LM Studio CLI section
 
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
-
 
 # opencode
 export PATH=/Users/dawid/.opencode/bin:$PATH
