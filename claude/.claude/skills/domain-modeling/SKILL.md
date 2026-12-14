@@ -1,20 +1,15 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model, its terms in
-  GLOSSARY.md and its hard decisions in ADRs. Use when discussing a codebase's
-  terminology, writing or editing GLOSSARY.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
 ---
 
-Build and sharpen the project's domain model while a design is being
-discussed: challenge terms, test relationships against concrete scenarios, and
-write terms and decisions down the moment they settle. This skill is for
-changing the model. Reading `GLOSSARY.md` for its vocabulary needs no skill;
-any task can do that.
+# Domain Modeling
 
-## Where the files live
+Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallize. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
-Most repositories have a single
-[bounded context](https://martinfowler.com/bliki/BoundedContext.html):
+## File structure
+
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /
@@ -22,74 +17,63 @@ Most repositories have a single
 ├── docs/
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
-│       └── 0002-mysql-for-write-model.md
+│       └── 0002-postgres-for-write-model.md
 └── src/
 ```
 
-A `GLOSSARY-MAP.md` at the root means the repository has several contexts. The
-map says where each one lives. Each context has its own `GLOSSARY.md` and
-`docs/adr/`; the root `docs/adr/` holds the decisions that span the system:
+If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
 
 ```
 /
 ├── GLOSSARY-MAP.md
 ├── docs/
-│   └── adr/
-└── src/
-    ├── Ordering/
-    │   ├── GLOSSARY.md
-    │   └── docs/adr/
-    └── Billing/
-        ├── GLOSSARY.md
-        └── docs/adr/
+│   └── adr/                          ← system-wide decisions
+├── src/
+│   ├── ordering/
+│   │   ├── GLOSSARY.md
+│   │   └── docs/adr/                 ← context-specific decisions
+│   └── billing/
+│       ├── GLOSSARY.md
+│       └── docs/adr/
 ```
 
-With several contexts, work out which one the topic belongs to, and ask when
-it isn't clear.
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
 
-Create files lazily: `GLOSSARY.md` with the first settled term, `docs/adr/`
-with the first ADR. Create nothing in advance.
+## During the session
 
-## During the conversation
+### Challenge against the glossary
 
-- **A term clashes with the glossary.** Say so at once: the glossary defines
-  "cancellation" as X, but the user seems to mean Y.
-- **A term is vague or overloaded.** Propose one precise canonical term: does
-  "account" mean the Customer or the User? Those are different things.
-- **Relationships are under discussion.** Invent concrete scenarios that probe
-  the edges, until the boundaries between concepts are exact.
-- **The user says how something works.** Check the code. When it disagrees,
-  quote it back: the code cancels whole Orders, but partial cancellation was
-  just called possible.
+When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
-Each of these is a question for the user, asked in the format the conversation
-already uses.
+### Sharpen fuzzy language
 
-## The glossary
+When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
 
-Write a term into `GLOSSARY.md` the moment the user settles it, not in a batch
-at the end. Follow [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md).
+### Discuss concrete scenarios
 
-`GLOSSARY.md` is a glossary and nothing else: no implementation details, no
-spec, no decisions, no scratch notes. The most common failure is treating it as
-a place to store every answer the user gives. When an entry grows past its
-definition, trim it back; the file should get shorter as often as it gets
-longer.
+When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
 
-## ADRs
+### Cross-reference with code
 
-Offer an ADR only for a decision that is hard to reverse, would surprise a
-reader who doesn't know its context, and came out of a real trade-off between
-alternatives. When one of the three is missing, offer none, and say which one
-failed. Most conversations produce no ADR. Write one only once the user accepts
-it, following [ADR-FORMAT.md](ADR-FORMAT.md).
+When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-## Don't
+Each of these is a question for the user, asked in the format the conversation already uses. Don't invent vocabulary for the user. Precision comes from their understanding; this skill holds them to it.
 
-- Don't write a term the user hasn't settled. A glossary the agent filled in
-  unreviewed is worse than none: later sessions treat its guesses as true.
-- Don't invent vocabulary for the user. Precision comes from their
-  understanding; this skill holds them to it.
+### Update GLOSSARY.md inline
+
+When the user resolves a term, update `GLOSSARY.md` right there. A term the user hasn't settled stays out: later sessions treat whatever the glossary says as true. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+
+`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else. The most common failure is treating it as a place to store every answer the user gives: when an entry grows past its definition, trim it back, so the file gets shorter as often as it gets longer.
+
+### Offer ADRs sparingly
+
+Only offer to create an ADR when all three are true:
+
+1. **Hard to reverse**: the cost of changing your mind later is meaningful
+2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
+3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
+
+If any of the three is missing, skip the ADR and say which one failed. Most conversations produce no ADR. Write one only once the user accepts it. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
 
 ## Credits
 

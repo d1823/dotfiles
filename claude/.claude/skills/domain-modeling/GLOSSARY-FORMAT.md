@@ -1,21 +1,20 @@
-# GLOSSARY.md format
+# GLOSSARY.md Format
 
 ## Structure
 
 ```md
-# {Context name}
+# {Context Name}
 
-{One or two sentences: what this context is and why it exists.}
+{One or two sentence description of what this context is and why it exists.}
 
 ## Language
 
 **Order**:
-{One or two sentences describing the term.}
+{A one or two sentence description of the term}
 _Avoid_: Purchase, transaction
 
 **Invoice**:
-A request for payment for an **Order**, sent to its **Customer** after
-delivery.
+A request for payment for an **Order**, sent to its **Customer** after delivery.
 _Avoid_: Bill, payment request
 
 **Customer**:
@@ -25,43 +24,40 @@ _Avoid_: Client, buyer, account
 
 ## Rules
 
-- **Be opinionated.** When several words exist for one concept, pick the best
-  and list the others under `_Avoid_`.
-- **Keep definitions tight.** One or two sentences that say what the thing is,
-  not what it does.
-- **Bold other glossary terms inside a definition**, as `**Order**`, and let
-  the sentence around them say how the two relate.
-- **Only terms specific to this context.** General programming concepts
-  (timeouts, error types, utility patterns) stay out, however much the project
-  uses them.
-- **Group terms under subheadings** when natural clusters emerge. A single
-  cohesive area can stay a flat list.
+- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
+- **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
+- **Bold other glossary terms inside a definition.** When a definition mentions another term, write it as `**Order**`, and let the sentence around it say how the two relate.
+- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
+- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
 
-## Several contexts
+## Single vs multi-context repos
 
-A `GLOSSARY-MAP.md` at the root lists the contexts, where each lives, and how
-they relate:
+**Single context (most repos):** One `GLOSSARY.md` at the repo root.
+
+**Multiple contexts:** A `GLOSSARY-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
 
 ```md
-# Glossary map
+# Glossary Map
 
 ## Contexts
 
-- [Ordering](./src/Ordering/GLOSSARY.md): receives and tracks customer orders
-- [Billing](./src/Billing/GLOSSARY.md): generates invoices and processes payments
-- [Fulfillment](./src/Fulfillment/GLOSSARY.md): manages warehouse picking and shipping
+- [Ordering](./src/ordering/GLOSSARY.md): receives and tracks customer orders
+- [Billing](./src/billing/GLOSSARY.md): generates invoices and processes payments
+- [Fulfillment](./src/fulfillment/GLOSSARY.md): manages warehouse picking and shipping
 
 ## Relationships
 
-- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment
-  consumes them to start picking
-- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events;
-  Billing consumes them to generate invoices
-- **Ordering ↔ Billing**: shared types for `CustomerId` and `Money`
+- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
+- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
+- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
 ```
 
-Start with one `GLOSSARY.md`. Split by context only when the same word means
-two different things in two parts of the repository and both meanings are
-right. Count contexts, not packages: many packages can share one language.
-Splitting a bloated glossary gives several bloated glossaries, so trim it
-first.
+The skill infers which structure applies:
+
+- If `GLOSSARY-MAP.md` exists, read it to find contexts
+- If only a root `GLOSSARY.md` exists, single context
+- If neither exists, create a root `GLOSSARY.md` lazily when the first term is resolved
+
+When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+
+Start with one `GLOSSARY.md`. Split by context only when the same word means two different things in two parts of the repo and both meanings are right. Count contexts, not packages: many packages can share one language. Splitting a bloated glossary gives several bloated glossaries, so trim it first.
