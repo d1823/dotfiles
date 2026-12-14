@@ -1,3 +1,20 @@
+if vim.g.neovide then
+    vim.o.guifont = "JetBrains Mono:h13"
+    vim.g.neovide_cursor_animation_length = 0
+    vim.g.neovide_scroll_animation_length = 0.1
+    vim.o.linespace = 8
+    vim.g.neovide_padding_top = 8
+    vim.g.neovide_padding_bottom = 8
+    vim.g.neovide_padding_left = 8
+    vim.g.neovide_padding_right = 8
+    vim.g.neovide_text_gamma = 0.8
+    vim.g.neovide_text_contrast = 0.1
+    vim.keymap.set({ "n", "v" }, "<D-v>", '"+P')
+    vim.keymap.set({ "i", "c" }, "<D-v>", "<C-R>+")
+    vim.keymap.set("t", "<D-v>", '<C-\\><C-n>"+Pi')
+    vim.keymap.set("v", "<D-c>", '"+y')
+end
+
 require("d1823.background_sync")
 
 vim.g.mapleader = " "
