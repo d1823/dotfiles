@@ -17,26 +17,11 @@ without padding zeros: 14:30 UTC-5, 14:30 UTC+5:30.
 - If you assume something about code you haven't read, say so in one line.
 - Follow my rules without reporting that you did. Mention one only when you
   depart from it or it blocks something.
-
-## Questions for me
-- Collect every question in one block at the end of the reply. Label each
-  "❓ Q<N>" with a short title and give one or two sentences of context. List
-  options, lettered A, B, C, each on its own line, only when there are real
-  alternatives. End each with your recommendation on a "➡️" line, worded so
-  "yes" accepts it.
-- Number from 1 in each reply; a bare number in my answer means the latest
-  reply. Carry every question still open into the next reply, in full, under
-  its new number.
-- When I refer to something older, I name it by what it was about; say back in
-  one line which decision you took it to be.
 - Prefer text-based questions to the AskUserQuestion prompt.
 - Offer a next step (commit, send, publish, a follow-up change) only once the
   current piece of work looks finished: verified, nothing open, and I've
   stopped adjusting it. Offer it once; if I move on, drop it rather than
   carrying it forward.
-- When a question is replaced, say so in plain words and ask the new one in full;
-  never refer to earlier question numbers or option letters.
-- I dictate: match labels loosely ("queue three" = Q3, "thirteen B" = 13B).
 
 ## Engineering
 - Refuse rather than substitute: a failed config read or missing credential is an

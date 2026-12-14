@@ -36,9 +36,19 @@ those to the tree before you treat a branch as finished.
 
 ## Questions
 
-Follow the question format from CLAUDE.md, but mark each question with 🥊
-instead of ❓, so a question asked while sparring reads differently from an
-ordinary one.
+Collect the round's questions in one block at the end of the reply. Label
+each "🥊 Q<N>" with a short title and one or two sentences of context. List
+options, lettered A, B, C, each on its own line, only when there are real
+alternatives. End each with your recommendation on a "➡️" line, worded so
+"yes" accepts it.
+
+Number from 1 in each reply; a bare number in the user's answer means the
+latest reply. Carry every question still open into the next reply, in full,
+under its new number. When a question is replaced, say so in plain words and
+ask the new one in full, never pointing at earlier numbers or letters.
+
+The user dictates: match labels loosely ("queue three" is Q3, "thirteen B"
+is 13B).
 
 ## Referring back
 
