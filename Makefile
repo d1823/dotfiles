@@ -16,6 +16,7 @@ alacritty:
 git:
 	$(call link,.gitconfig,git/dot-gitconfig)
 	$(call link,.gitignore,git/dot-gitignore)
+	$(call link,.config/git/hooks,git/dot-config/git/hooks)
 
 tmux:
 	$(call link,.config/tmux,tmux/dot-config/tmux)

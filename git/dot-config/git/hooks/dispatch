@@ -1,0 +1,13 @@
+#!/bin/sh
+# A global core.hooksPath hides every repository's own hooks, so each hook
+# name runs its global check, if any, then the repository's hook of that name.
+hook=$(basename "$0")
+checks="$(dirname "$0")/checks"
+
+if [ -x "$checks/$hook" ]; then
+  "$checks/$hook" "$@" || exit
+fi
+
+repository_hook="$(git rev-parse --git-common-dir)/hooks/$hook"
+[ -x "$repository_hook" ] || exit 0
+exec "$repository_hook" "$@"

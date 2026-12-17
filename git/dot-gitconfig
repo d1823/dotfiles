@@ -11,6 +11,7 @@
   excludesfile = ~/.gitignore
   commentchar = "*"
   editor = "nvim"
+  hooksPath = ~/.config/git/hooks
 
 # The .gitconfig.projects file contains a set of gitdir based conditional
 # includes to namespace-specific git configurations.

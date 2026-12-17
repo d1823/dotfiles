@@ -1,0 +1,6 @@
+#!/bin/sh
+# Authorship belongs in git's author fields; agents keep adding trailers anyway.
+if grep -qi '^co-authored-by:' "$1"; then
+  echo "commit-msg: remove the Co-Authored-By trailer" >&2
+  exit 1
+fi
