@@ -14,9 +14,9 @@ Record `HEAD` as the **starting point** before writing any code.
 
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+Run typechecking regularly, single test files regularly, and the full test suite once at the end, unless the change touches nothing the suite reads (code, tests or their config).
 
-You're done when every acceptance criterion of the ticket, or every requirement of the spec, has a passing test or a stated reason it can't have one, and the full suite is green.
+You're done when every acceptance criterion of the ticket, or every requirement of the spec, has a passing test or a stated reason it can't have one, and the full suite is green or, for a change it doesn't read, skipped with that reason stated.
 
 Once done, commit your work to the current branch.
 
