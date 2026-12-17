@@ -40,7 +40,7 @@ This means that the review agent should be responsible for imposing coding stand
 
 You have access to several files in the repo:
 
-- `AGENTS.md` and `CLAUDE.md`, in the repo or global: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
+- `AGENTS.md` and `CLAUDE.md`, in the repo or global: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files. A repo often has only one of the two: name the file it actually has.
 - `CODING_STANDARDS.md`: this file is read during review (on `/code-review`'s Standards axis), not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
 - `docs/conventions/*.md`: judgment calls for one kind of file, reached through a conditional **navigation pointer** in `AGENTS.md` ("before editing templates, read …"), so every agent harness finds them, not only Claude Code.
 - `.claude/rules/*.md`, in the repo or `~/.claude/rules/`: loaded only when Claude Code touches files matching the rule's `paths`; other harnesses never read them. Write here only in a repo that already has this directory.
