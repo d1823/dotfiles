@@ -18,7 +18,7 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 You're done when every acceptance criterion of the ticket, or every requirement of the spec, has a passing test or a stated reason it can't have one, and the full suite is green or, for a change it doesn't read, skipped with that reason stated.
 
-Once done, commit your work to the current branch.
+Once done, commit your work to the current branch. When the work comes from tickets, keep the tracker and the history in step: every commit names the tickets it works on, and the one that completes a ticket says so. Where you know the tracker's closing keyword (such as `Closes #12`), use it, so the ticket closes as its work lands; a ticket only partly covered stays open.
 
 Then call the Skill tool with "code-review" to review the work, with the starting point as the fixed point. Commit any fixes on top. A finding you judge wrong stays unfixed and goes in your report, with the reason.
 
