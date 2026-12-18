@@ -3,7 +3,7 @@
   "model": "opencode/claude-opus-5-5",
   "agents": {
     "build": { "model": "opencode/claude-opus-5-5#medium" },
-    "plan": { "model": "opencode/claude-opus-5-5#medium" }
+    "plan": { "disabled": true }
   },
   "instructions": ["~/.config/opencode/rules/*.md", "~/.config/opencode/instructions/*.md"],
   "permissions": [
