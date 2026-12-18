@@ -165,7 +165,14 @@ bindkey '^p' open-code-dir
 bindkey '^o' open-ssh
 bindkey '^u' open-container
 
-alias lg="lazygit"
+if (( ${+aliases[lg]} )); then
+  unalias lg
+fi
+
+lg() {
+  "$HOME/.config/lazygit/lazygit-session" "$@"
+}
+
 alias e="nvim"
 alias se="sudo nvim"
 alias log="nvim ~/Desktop/Worklog/$(date +%G-W%V).md"

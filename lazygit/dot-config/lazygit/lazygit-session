@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# A popup uses its selected directory without consulting inherited session IDs.
+fail() {
+  printf 'lazygit-session: %s\n' "$*" >&2
+  exit 1
+}
+
+from_pane=0
+if [[ ${1:-} == --from-pane ]]; then
+  from_pane=1
+  shift
+fi
+
+for arg in "$@"; do
+  case $arg in
+    -h | --help | -v | --version | -p | --path | -w | --work-tree | -g | --git-dir | --path=* | --work-tree=* | --git-dir=*)
+      exec lazygit "$@"
+      ;;
+  esac
+done
+
+if [[ $from_pane -eq 1 ]]; then
+  exec lazygit "$@"
+fi
+
+if [[ -n ${OPENCODE_SESSION_ID:-} && -n ${CLAUDE_CODE_SESSION_ID:-} ]]; then
+  fail 'both OpenCode and Claude session IDs are set'
+elif [[ -n ${OPENCODE_SESSION_ID:-} ]]; then
+  workspace=$(opencode api session.get --param "sessionID=$OPENCODE_SESSION_ID" |
+    jq -er '.data.location.directory') ||
+    fail 'could not resolve the OpenCode session workspace'
+elif [[ -n ${CLAUDE_CODE_SESSION_ID:-} ]]; then
+  workspace=$(claude agents --json |
+    jq -r --arg id "$CLAUDE_CODE_SESSION_ID" '
+      [.[] | select(.sessionId == $id) | .cwd] |
+      if length == 1 then .[0] // empty else empty end') ||
+    fail 'could not read Claude sessions'
+  [[ -n $workspace ]] || fail 'could not resolve the Claude session workspace'
+else
+  exec lazygit "$@"
+fi
+
+[[ -n $workspace && -d $workspace ]] || fail "workspace is not a directory: $workspace"
+repo=$(env -u GIT_DIR -u GIT_WORK_TREE git -C "$workspace" rev-parse --show-toplevel) ||
+  fail "not a git worktree: $workspace"
+[[ -n $repo ]] || fail "could not resolve the git worktree: $workspace"
+exec env -u GIT_DIR -u GIT_WORK_TREE lazygit --path "$repo" "$@"
