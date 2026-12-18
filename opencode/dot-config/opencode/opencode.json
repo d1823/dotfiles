@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/claude-opus-5-5",
+  "agents": {
+    "build": { "model": "opencode/claude-opus-5-5#medium" },
+    "plan": { "model": "opencode/claude-opus-5-5#medium" }
+  },
+  "instructions": ["~/.config/opencode/rules/*.md", "~/.config/opencode/instructions/*.md"],
+  "permissions": [
+    { "action": "skill", "resource": "opencode", "effect": "deny" },
+    { "action": "skill", "resource": "report", "effect": "deny" },
+    { "action": "skill", "resource": "browser", "effect": "deny" },
+
+    { "action": "skill", "resource": "android-widget-builder", "effect": "deny" },
+    { "action": "skill", "resource": "built-in-browser", "effect": "deny" },
+    { "action": "skill", "resource": "chrome-browser", "effect": "deny" },
+    { "action": "skill", "resource": "computer-use", "effect": "deny" },
+    { "action": "skill", "resource": "docs", "effect": "deny" },
+    { "action": "skill", "resource": "google-workspace", "effect": "deny" },
+    { "action": "skill", "resource": "import-memory", "effect": "deny" },
+    { "action": "skill", "resource": "iphone-widget-builder", "effect": "deny" },
+    { "action": "skill", "resource": "morning", "effect": "deny" }
+  ],
+  "compaction": { "auto": false }
+}

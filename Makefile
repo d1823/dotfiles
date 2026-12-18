@@ -1,7 +1,7 @@
 SKILLS := $(wildcard claude/.claude/skills/*)
 
-.PHONY: default alacritty git tmux nvim emacs zsh ideavim lazygit claude claude-settings claude-skills-prune $(SKILLS)
-default: git tmux nvim emacs zsh ideavim lazygit claude
+.PHONY: default alacritty git tmux nvim emacs zsh ideavim lazygit claude claude-settings claude-skills-prune opencode $(SKILLS)
+default: git tmux nvim emacs zsh ideavim lazygit claude opencode
 
 # Only symlinks are replaced: overwriting a real file or directory would lose its contents.
 link = @test ! -e "$(HOME)/$(1)" -o -L "$(HOME)/$(1)" \
@@ -41,6 +41,17 @@ claude: claude-skills-prune $(SKILLS) claude-settings
 	$(call link,.claude/hooks,claude/.claude/hooks)
 	$(call link,.claude/rules,claude/.claude/rules)
 	$(call link,.claude/statusline.sh,claude/.claude/statusline.sh)
+
+# Entries are linked one by one because opencode keeps its own files in
+# ~/.config/opencode. Skills come from ~/.claude/skills, which opencode reads.
+opencode: claude
+	$(call link,.config/opencode/opencode.json,opencode/dot-config/opencode/opencode.json)
+	$(call link,.config/opencode/AGENTS.md,claude/.claude/CLAUDE.md)
+	$(call link,.config/opencode/rules,claude/.claude/rules)
+	$(call link,.config/opencode/hooks,claude/.claude/hooks)
+	$(call link,.config/opencode/commands,opencode/dot-config/opencode/commands)
+	$(call link,.config/opencode/instructions,opencode/dot-config/opencode/instructions)
+	$(call link,.config/opencode/plugins/tmux-state,opencode/dot-config/opencode/plugins/tmux-state)
 
 # Merged rather than linked: Claude Code writes its own keys into settings.json,
 # so the repo holds only the keys it owns, and those win on conflict.

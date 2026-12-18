@@ -1,26 +1,35 @@
 #!/usr/bin/env bash
 #
-# Claude Code hook: tmux-state.sh working|done|waiting
+# Claude Code hook: tmux-state.sh working|done|waiting|workspace
 #
-# Records the session's state on its tmux window as @cc_state, which the tmux
-# theme turns into tab colours and the per-story summary row. A state that
-# needs attention is announced with a transient macOS banner, but only while
-# the window is out of sight: a window you are looking at counts as seen.
+# Records the session's state and directory on its tmux window as @cc_state and
+# @lazygit_workspace. The theme uses the state for tab colours and the summary
+# row. A state that needs attention is announced with a transient macOS banner,
+# but only while the window is out of sight: a window you are looking at counts
+# as seen.
 set -euo pipefail
 
 [ -n "${TMUX_PANE:-}" ] || exit 0
 
 state=${1:-}
 case $state in
-working | done | waiting) ;;
+working | done | waiting | workspace) ;;
 *)
-	echo "usage: tmux-state.sh working|done|waiting" >&2
+	echo "usage: tmux-state.sh working|done|waiting|workspace" >&2
 	exit 1
 	;;
 esac
 
 event=$(cat)
 window=$(tmux display-message -p -t "$TMUX_PANE" '#{window_id}')
+workspace=$(jq -r '.cwd // empty' <<<"$event")
+if [ -n "$workspace" ]; then
+	tmux set-option -w -t "$window" @lazygit_workspace "$workspace"
+fi
+
+if [ "$state" = workspace ]; then
+	exit 0
+fi
 
 if [ "$state" = working ]; then
 	tmux set-option -w -t "$window" @cc_state working
