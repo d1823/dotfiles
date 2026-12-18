@@ -3,6 +3,23 @@
     "type": "command",
     "command": "~/.claude/statusline.sh"
   },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "~/.claude/hooks/tmux-state.sh workspace" }] }
+    ],
+    "CwdChanged": [
+      { "hooks": [{ "type": "command", "command": "~/.claude/hooks/tmux-state.sh workspace" }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "~/.claude/hooks/tmux-state.sh working" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "~/.claude/hooks/tmux-state.sh done" }] }
+    ],
+    "Notification": [
+      { "hooks": [{ "type": "command", "command": "~/.claude/hooks/tmux-state.sh waiting" }] }
+    ]
+  },
   "autoMemoryEnabled": false,
   "editorMode": "vim",
   "effortLevel": "medium",

@@ -54,12 +54,13 @@ opencode: claude
 	$(call link,.config/opencode/plugins/tmux-state,opencode/dot-config/opencode/plugins/tmux-state)
 
 # Merged rather than linked: Claude Code writes its own keys into settings.json,
-# so the repo holds only the keys it owns, and those win on conflict.
+# so the repo holds only the keys it owns. See claude/settings-merge.jq for how
+# arrays such as hooks combine.
 claude-settings:
 	@target="$(HOME)/.claude/settings.json"; \
 	mkdir -p "$(HOME)/.claude"; \
 	test -e "$$target" || echo '{}' > "$$target"; \
-	jq -s '.[0] * .[1]' "$$target" claude/settings.json > "$$target.tmp" \
+	jq --slurpfile ours claude/settings.json -f claude/settings-merge.jq "$$target" > "$$target.tmp" \
 		|| { rm -f "$$target.tmp"; echo "refusing to update $$target: merge failed" >&2; exit 1; }; \
 	mv "$$target.tmp" "$$target"; \
 	echo "~/.claude/settings.json <- merged claude/settings.json"

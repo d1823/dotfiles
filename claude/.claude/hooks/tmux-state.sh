@@ -22,7 +22,7 @@ esac
 
 event=$(cat)
 window=$(tmux display-message -p -t "$TMUX_PANE" '#{window_id}')
-workspace=$(jq -r '.cwd // empty' <<<"$event")
+workspace=$(jq -r '.new_cwd // .cwd // empty' <<<"$event")
 if [ -n "$workspace" ]; then
 	tmux set-option -w -t "$window" @lazygit_workspace "$workspace"
 fi
